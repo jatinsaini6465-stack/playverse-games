@@ -1,9 +1,104 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>PlayVerse Games</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Play free online games at PlayVerse Games. Enjoy racing, action, puzzle, sports and arcade games.">
+<meta name="theme-color" content="#090b18">
+<title>PlayVerse Games - Free Online Games</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#090b18;color:#fff}
+header{background:#11152a;padding:18px 6%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;border-bottom:1px solid #252b49}
+.logo{font-size:25px;font-weight:bold;color:#a78bfa}
+nav a{color:#ddd;text-decoration:none;margin:0 10px;font-size:14px}
+.hero{text-align:center;padding:65px 20px;background:linear-gradient(135deg,#19133b,#10264a)}
+.hero h1{font-size:42px;margin-bottom:15px}
+.hero h1 span{color:#a78bfa}
+.hero p{color:#c9c9dc;line-height:1.7}
+.search{margin:25px auto 0;max-width:520px;display:flex}
+.search input{flex:1;min-width:0;padding:15px;border:0;border-radius:8px 0 0 8px;outline:none}
+.search button{padding:15px 22px;border:0;background:#8b5cf6;color:white;border-radius:0 8px 8px 0;cursor:pointer}
+main{max-width:1200px;margin:auto;padding:35px 20px}
+h2{margin:25px 0 20px;font-size:24px}
+.categories,.games{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.category,.game{background:#151a30;border:1px solid #272d4c;border-radius:12px;padding:22px;text-align:center}
+.category{font-weight:bold;color:#ddd}
+.game{padding:0;overflow:hidden}
+.game .cover{height:125px;display:grid;place-items:center;font-size:48px;background:linear-gradient(135deg,#34246b,#15476a)}
+.game h3{padding:15px 8px 7px}
+.game p{font-size:13px;color:#aaa;padding:0 8px 12px}
+.game button{margin:0 0 15px;padding:10px 22px;background:#8b5cf6;border:0;border-radius:7px;color:white;cursor:pointer}
+footer{text-align:center;padding:30px;background:#11152a;color:#aaa;margin-top:40px}
+footer a{color:#c4b5fd;margin:0 8px}
+@media(max-width:700px){.categories,.games{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:30px}nav{width:100%}}
+@media(max-width:380px){.categories,.games{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-  <h1>Welcome to PlayVerse Games!</h1>
+<header>
+<div class="logo">🎮 PlayVerse</div>
+<nav>
+<a href="#">Home</a>
+<a href="#categories">Categories</a>
+<a href="#games">Games</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Welcome to <span>PlayVerse Games</span></h1>
+<p>Discover exciting games. Play, explore and enjoy!</p>
+<div class="search">
+<input id="search" placeholder="Search your favorite game...">
+<button onclick="searchGames()">Search</button>
+</div>
+</section>
+
+<main>
+<h2 id="categories">🎯 Game Categories</h2>
+<div class="categories">
+<div class="category">🏎️ Racing</div>
+<div class="category">⚔️ Action</div>
+<div class="category">🧩 Puzzle</div>
+<div class="category">⚽ Sports</div>
+<div class="category">🏏 Cricket</div>
+<div class="category">🧠 Brain</div>
+<div class="category">🗺️ Adventure</div>
+<div class="category">🕹️ Arcade</div>
+<div class="category">🎯 Shooting</div>
+<div class="category">🏰 Strategy</div>
+<div class="category">👨‍👩‍👧 Kids</div>
+<div class="category">👥 Multiplayer</div>
+</div>
+
+<h2 id="games">🔥 Popular Games</h2>
+<div class="games" id="gameList">
+<div class="game"><div class="cover">🐍</div><h3>Snake Game</h3><p>Classic arcade fun</p><button onclick="play('snake')">Play Now</button></div>
+<div class="game"><div class="cover">❌⭕</div><h3>Tic Tac Toe</h3><p>Challenge your mind</p><button onclick="play('tic')">Play Now</button></div>
+<div class="game"><div class="cover">🧠</div><h3>Memory Match</h3><p>Test your memory</p><button onclick="play('memory')">Play Now</button></div>
+<div class="game"><div class="cover">🔢</div><h3>Number Guess</h3><p>Guess the secret number</p><button onclick="play('guess')">Play Now</button></div>
+</div>
+</main>
+
+<footer>
+<p>© 2026 PlayVerse Games. All Rights Reserved.</p>
+<p style="margin-top:12px"><a href="about.html">About</a> | <a href="privacy.html">Privacy Policy</a> | <a href="contact.html">Contact</a></p>
+</footer>
+
+<script>
+function searchGames(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.game').forEach(g=>{
+g.style.display=g.innerText.toLowerCase().includes(q)?'block':'none';
+});
+}
+function play(type){
+if(type==='snake') location.href='snake.html';
+else if(type==='tic') location.href='tic-tac-toe.html';
+else if(type==='memory') location.href='memory.html';
+else if(type==='guess') location.href='number-guess.html';
+}
+</script>
 </body>
 </html>
