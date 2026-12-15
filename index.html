@@ -3,54 +3,66 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Play free online games at PlayVerse Games. Enjoy racing, action, puzzle, sports and arcade games.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Play free online games including Snake, Racing, Puzzle, Arcade, Sports and brain games at PlayVerse Games.">
 <meta name="theme-color" content="#090b18">
 <title>PlayVerse Games - Free Online Games</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#090b18;color:#fff}
-header{background:#11152a;padding:18px 6%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;border-bottom:1px solid #252b49}
-.logo{font-size:25px;font-weight:bold;color:#a78bfa}
-nav a{color:#ddd;text-decoration:none;margin:0 10px;font-size:14px}
-.hero{text-align:center;padding:65px 20px;background:linear-gradient(135deg,#19133b,#10264a)}
-.hero h1{font-size:42px;margin-bottom:15px}
-.hero h1 span{color:#a78bfa}
-.hero p{color:#c9c9dc;line-height:1.7}
-.search{margin:25px auto 0;max-width:520px;display:flex}
-.search input{flex:1;min-width:0;padding:15px;border:0;border-radius:8px 0 0 8px;outline:none}
-.search button{padding:15px 22px;border:0;background:#8b5cf6;color:white;border-radius:0 8px 8px 0;cursor:pointer}
-main{max-width:1200px;margin:auto;padding:35px 20px}
-h2{margin:25px 0 20px;font-size:24px}
-.categories,.games{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.category,.game{background:#151a30;border:1px solid #272d4c;border-radius:12px;padding:22px;text-align:center}
-.category{font-weight:bold;color:#ddd}
-.game{padding:0;overflow:hidden}
-.game .cover{height:125px;display:grid;place-items:center;font-size:48px;background:linear-gradient(135deg,#34246b,#15476a)}
-.game h3{padding:15px 8px 7px}
-.game p{font-size:13px;color:#aaa;padding:0 8px 12px}
-.game button{margin:0 0 15px;padding:10px 22px;background:#8b5cf6;border:0;border-radius:7px;color:white;cursor:pointer}
-footer{text-align:center;padding:30px;background:#11152a;color:#aaa;margin-top:40px}
+*{box-sizing:border-box}
+body{margin:0;background:#090b18;color:#fff;font-family:Arial,sans-serif}
+header{padding:18px 6%;background:#11152a;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;border-bottom:1px solid #292d49}
+.logo{font-size:25px;font-weight:bold;color:#b69aff}
+nav a{color:#ddd;text-decoration:none;margin:0 9px}
+.hero{text-align:center;padding:55px 15px;background:linear-gradient(130deg,#211044,#102d50)}
+.hero h1{font-size:clamp(30px,5vw,48px);margin:0 0 12px}
+.hero h1 span{color:#b69aff}
+.hero p{color:#ddd}
+.search{display:flex;max-width:500px;margin:25px auto}
+.search input{flex:1;min-width:0;padding:14px;border:0;border-radius:8px 0 0 8px}
+.search button{border:0;background:#8b5cf6;color:white;padding:14px 20px;border-radius:0 8px 8px 0}
+main{max-width:1200px;margin:auto;padding:25px 18px}
+h2{margin:25px 0 18px}
+.categories,.games{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.category,.game{background:#151a30;border:1px solid #292f50;border-radius:12px;text-align:center}
+.category{padding:18px 8px;color:#ddd}
+.game{overflow:hidden;padding-bottom:17px}
+.cover{height:125px;display:grid;place-items:center;font-size:53px;background:linear-gradient(135deg,#38246c,#15506c)}
+.game h3{margin:14px 5px 6px}
+.game p{font-size:13px;color:#aaa;margin:5px}
+button{cursor:pointer}
+.play,.action{background:#895cf6;color:white;border:0;border-radius:7px;padding:11px 20px;margin-top:10px}
+.play:hover,.action:hover{background:#7042d8}
+footer{text-align:center;padding:28px;background:#11152a;color:#aaa;margin-top:35px}
 footer a{color:#c4b5fd;margin:0 8px}
-@media(max-width:700px){.categories,.games{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:30px}nav{width:100%}}
-@media(max-width:380px){.categories,.games{grid-template-columns:1fr}}
+#modal{display:none;position:fixed;inset:0;background:#000d;z-index:5;overflow:auto;padding:20px}
+.panel{max-width:600px;margin:30px auto;background:#151a30;border:1px solid #555080;border-radius:15px;padding:20px;text-align:center;min-height:300px}
+.panel h2{margin:5px 0 20px;color:#c4b5fd}
+#area{min-height:210px;display:grid;place-items:center}
+#area canvas{max-width:100%;background:#080d16;border:1px solid #51417e;touch-action:none}
+#area button{margin:5px}
+#area input{padding:12px;width:130px;border-radius:7px;border:0}
+#status{color:#ddd;min-height:25px;margin:12px}
+.close{float:right;background:#3c3459;color:white;border:0;padding:9px 13px;border-radius:7px}
+.big{font-size:30px}
+.tiles{display:grid;grid-template-columns:repeat(4,65px);gap:8px;justify-content:center}
+.tile{height:65px;font-size:27px;background:#39305e;border:0;border-radius:8px;color:white}
+.tic{display:grid;grid-template-columns:repeat(3,75px);gap:7px}
+.tic button{height:75px;font-size:30px;background:#292343;color:white;border:0;border-radius:8px}
+@media(max-width:700px){.categories,.games{grid-template-columns:repeat(2,1fr)}nav{width:100%}.panel{margin:10px auto;padding:14px}}
+@media(max-width:370px){.categories,.games{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
 <div class="logo">🎮 PlayVerse</div>
-<nav>
-<a href="#">Home</a>
-<a href="#categories">Categories</a>
-<a href="#games">Games</a>
-</nav>
+<nav><a href="#">Home</a><a href="#categories">Categories</a><a href="#games">Games</a></nav>
 </header>
 
 <section class="hero">
 <h1>Welcome to <span>PlayVerse Games</span></h1>
-<p>Discover exciting games. Play, explore and enjoy!</p>
+<p>12 fun games. One place. Play for free!</p>
 <div class="search">
-<input id="search" placeholder="Search your favorite game...">
+<input id="search" placeholder="Search games...">
 <button onclick="searchGames()">Search</button>
 </div>
 </section>
@@ -58,47 +70,241 @@ footer a{color:#c4b5fd;margin:0 8px}
 <main>
 <h2 id="categories">🎯 Game Categories</h2>
 <div class="categories">
-<div class="category">🏎️ Racing</div>
-<div class="category">⚔️ Action</div>
-<div class="category">🧩 Puzzle</div>
-<div class="category">⚽ Sports</div>
-<div class="category">🏏 Cricket</div>
-<div class="category">🧠 Brain</div>
-<div class="category">🗺️ Adventure</div>
-<div class="category">🕹️ Arcade</div>
-<div class="category">🎯 Shooting</div>
-<div class="category">🏰 Strategy</div>
-<div class="category">👨‍👩‍👧 Kids</div>
-<div class="category">👥 Multiplayer</div>
+<div class="category">🏎️ Racing</div><div class="category">⚔️ Action</div>
+<div class="category">🧩 Puzzle</div><div class="category">⚽ Sports</div>
+<div class="category">🏏 Cricket</div><div class="category">🧠 Brain</div>
+<div class="category">🗺️ Adventure</div><div class="category">🕹️ Arcade</div>
+<div class="category">🎯 Shooting</div><div class="category">🏰 Strategy</div>
+<div class="category">👨‍👩‍👧 Kids</div><div class="category">👥 Multiplayer</div>
 </div>
 
-<h2 id="games">🔥 Popular Games</h2>
-<div class="games" id="gameList">
-<div class="game"><div class="cover">🐍</div><h3>Snake Game</h3><p>Classic arcade fun</p><button onclick="play('snake')">Play Now</button></div>
-<div class="game"><div class="cover">❌⭕</div><h3>Tic Tac Toe</h3><p>Challenge your mind</p><button onclick="play('tic')">Play Now</button></div>
-<div class="game"><div class="cover">🧠</div><h3>Memory Match</h3><p>Test your memory</p><button onclick="play('memory')">Play Now</button></div>
-<div class="game"><div class="cover">🔢</div><h3>Number Guess</h3><p>Guess the secret number</p><button onclick="play('guess')">Play Now</button></div>
-</div>
+<h2 id="games">🔥 All Games</h2>
+<div class="games" id="gameList"></div>
 </main>
+
+<div id="modal">
+<div class="panel">
+<button class="close" onclick="closeGame()">✕ Close</button>
+<h2 id="gameTitle">Game</h2>
+<div id="area"></div>
+<div id="status"></div>
+<button class="action" onclick="startGame()">↻ Restart Game</button>
+</div>
+</div>
 
 <footer>
 <p>© 2026 PlayVerse Games. All Rights Reserved.</p>
-<p style="margin-top:12px"><a href="about.html">About</a> | <a href="privacy.html">Privacy Policy</a> | <a href="contact.html">Contact</a></p>
+<p><a href="about.html">About</a> | <a href="privacy.html">Privacy</a> | <a href="contact.html">Contact</a></p>
 </footer>
 
 <script>
-function searchGames(){
-let q=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('.game').forEach(g=>{
-g.style.display=g.innerText.toLowerCase().includes(q)?'block':'none';
+const games=[
+["snake","🐍","Snake Game","Arcade"],
+["tic","❌⭕","Tic Tac Toe","Puzzle"],
+["memory","🧠","Memory Match","Brain"],
+["guess","🔢","Number Guess","Brain"],
+["rps","✊","Rock Paper Scissors","Arcade"],
+["math","➗","Math Quiz","Brain"],
+["reaction","⚡","Reaction Test","Arcade"],
+["mole","🐹","Whack-a-Mole","Arcade"],
+["catch","🧺","Catch the Ball","Action"],
+["target","🎯","Target Shooter","Action"],
+["pong","🏓","Pong Game","Sports"],
+["breakout","🧱","Brick Breaker","Arcade"]
+];
+const list=document.getElementById("gameList");
+games.forEach(g=>{
+list.innerHTML+=`<div class="game"><div class="cover">${g[1]}</div><h3>${g[2]}</h3><p>${g[3]} Game</p><button class="play" onclick="openGame('${g[0]}')">▶ Play Now</button></div>`;
 });
+function searchGames(){
+let q=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll(".game").forEach(c=>c.style.display=c.innerText.toLowerCase().includes(q)?"block":"none");
 }
-function play(type){
-if(type==='snake') location.href='snake.html';
-else if(type==='tic') location.href='tic-tac-toe.html';
-else if(type==='memory') location.href='memory.html';
-else if(type==='guess') location.href='number-guess.html';
+let current="",timer=null,score=0,answer=0,board=[],turn="X",firstTime=0,gameData={};
+const area=document.getElementById("area"),status=document.getElementById("status");
+function say(t){status.textContent=t}
+function stop(){clearInterval(timer);timer=null}
+function closeGame(){stop();document.getElementById("modal").style.display="none"}
+function openGame(id){
+current=id;document.getElementById("modal").style.display="block";
+document.getElementById("gameTitle").textContent=games.find(g=>g[0]===id)[2];
+startGame();
+}
+function startGame(){
+stop();score=0;gameData={};area.innerHTML="";say("Let's play!");
+if(current==="snake")snakeGame();
+if(current==="tic")ticGame();
+if(current==="memory")memoryGame();
+if(current==="guess")guessGame();
+if(current==="rps")rpsGame();
+if(current==="math")mathGame();
+if(current==="reaction")reactionGame();
+if(current==="mole")moleGame();
+if(current==="catch")catchGame();
+if(current==="target")targetGame();
+if(current==="pong")pongGame();
+if(current==="breakout")breakoutGame();
+}
+function btn(text,fn){let b=document.createElement("button");b.className="action";b.textContent=text;b.onclick=fn;area.append(b);return b}
+
+/* 1 Snake */
+function snakeGame(){
+area.innerHTML='<div><canvas id="snakeCanvas" width="300" height="300"></canvas><p>Use arrow keys or buttons</p></div>';
+let c=document.getElementById("snakeCanvas"),x=c.getContext("2d");
+let s=[{x:140,y:140},{x:120,y:140}],d={x:20,y:0},food={x:200,y:200},alive=true;
+function draw(){
+x.fillStyle="#080d16";x.fillRect(0,0,300,300);
+x.fillStyle="#ff5577";x.fillRect(food.x,food.y,18,18);
+s.forEach(p=>{x.fillStyle="#39d98a";x.fillRect(p.x,p.y,18,18)});
+}
+function move(){
+let h={x:s[0].x+d.x,y:s[0].y+d.y};
+if(h.x<0||h.y<0||h.x>=300||h.y>=300||s.some(p=>p.x===h.x&&p.y===h.y)){stop();say("Game Over! Score: "+score);return}
+s.unshift(h);
+if(h.x===food.x&&h.y===food.y){score+=10;say("Score: "+score);food={x:Math.floor(Math.random()*15)*20,y:Math.floor(Math.random()*15)*20}}
+else s.pop();draw();
+}
+document.onkeydown=e=>{
+let k={ArrowUp:[0,-20],ArrowDown:[0,20],ArrowLeft:[-20,0],ArrowRight:[20,0]}[e.key];
+if(k&&!(k[0]===-d.x&&k[1]===-d.y)){d={x:k[0],y:k[1]};e.preventDefault()}
+};
+btn("⬆️",()=>{if(d.y!==20)d={x:0,y:-20}});
+btn("⬅️",()=>{if(d.x!==20)d={x:-20,y:0}});
+btn("⬇️",()=>{if(d.y!==-20)d={x:0,y:20}});
+btn("➡️",()=>{if(d.x!==-20)d={x:20,y:0}});
+draw();timer=setInterval(move,150);
+}
+
+/* 2 Tic Tac Toe */
+function ticGame(){
+board=Array(9).fill("");turn="X";
+area.innerHTML='<div class="tic" id="ticBoard"></div>';
+function render(){
+let el=document.getElementById("ticBoard");el.innerHTML="";
+board.forEach((v,i)=>{let b=document.createElement("button");b.textContent=v;b.onclick=()=>{if(v||winner())return;board[i]=turn;turn=turn==="X"?"O":"X";render();let w=winner();if(w)say(w==="Draw"?"It's a draw!":w+" wins!");else say("Turn: "+turn)};el.append(b)});
+}
+function winner(){
+for(let a of [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]])if(board[a[0]]&&board[a[0]]===board[a[1]]&&board[a[1]]===board[a[2]])return board[a[0]];
+return board.every(Boolean)?"Draw":null;
+}
+render();
+}
+
+/* 3 Memory Match */
+function memoryGame(){
+let vals=["🍎","🍌","🍇","🍒","🐱","🐶","⚽","🚀"];
+let deck=[...vals,...vals].sort(()=>Math.random()-.5),opened=[],matched=[];
+area.innerHTML='<div class="tiles" id="tiles"></div>';
+function render(){
+let el=document.getElementById("tiles");el.innerHTML="";
+deck.forEach((v,i)=>{let b=document.createElement("button");b.className="tile";b.textContent=matched.includes(i)||opened.includes(i)?v:"?";b.onclick=()=>{if(opened.length===2||opened.includes(i)||matched.includes(i))return;opened.push(i);render();if(opened.length===2){if(deck[opened[0]]===deck[opened[1]]){matched.push(...opened);opened=[];if(matched.length===16)say("You won!");}else setTimeout(()=>{opened=[];render()},700)}};el.append(b)});
+}
+render();
+}
+
+/* 4 Number Guess */
+function guessGame(){
+let n=Math.floor(Math.random()*100)+1,tries=0;
+area.innerHTML='<p>Guess a number from 1 to 100</p><input id="guessInput" type="number" min="1" max="100"><button class="action" id="guessBtn">Guess</button>';
+document.getElementById("guessBtn").onclick=()=>{let v=Number(document.getElementById("guessInput").value);tries++;if(!v||v>100||v<1){say("Enter a number from 1 to 100");return}say(v===n?"🎉 Correct! Attempts: "+tries:v<n?"Too low! Try higher.":"Too high! Try lower.")};
+}
+
+/* 5 Rock Paper Scissors */
+function rpsGame(){
+area.innerHTML="<p>Choose your move</p>";
+["✊ Rock","✋ Paper","✌️ Scissors"].forEach((v,i)=>btn(v,()=>{
+let c=Math.floor(Math.random()*3),names=["Rock","Paper","Scissors"];
+let result=i===c?"Draw!":(i-c+3)%3===1?"You win!":"Computer wins!";
+say("You: "+names[i]+" | Computer: "+names[c]+" — "+result);
+}));
+}
+
+/* 6 Math Quiz */
+function mathGame(){
+let a=Math.ceil(Math.random()*20),b=Math.ceil(Math.random()*20);answer=a+b;
+area.innerHTML=`<p class="big">${a} + ${b} = ?</p><input id="mathInput" type="number"><button class="action" id="mathBtn">Submit</button>`;
+document.getElementById("mathBtn").onclick=()=>say(Number(document.getElementById("mathInput").value)===answer?"Correct! 🎉":"Try again!");
+}
+
+/* 7 Reaction Test */
+function reactionGame(){
+area.innerHTML='<button id="react" style="padding:35px;background:#8b5cf6;color:white;border:0;border-radius:12px">Wait for GREEN...</button>';
+let b=document.getElementById("react"),ready=false;
+let delay=1500+Math.random()*3000;
+timer=setTimeout(()=>{ready=true;firstTime=Date.now();b.style.background="#16a34a";b.textContent="CLICK NOW!"},delay);
+b.onclick=()=>{if(!ready){stop();say("Too early! Restart and try again.");return}say("Your reaction: "+(Date.now()-firstTime)+" ms");stop()};
+}
+
+/* 8 Whack-a-Mole */
+function moleGame(){
+let left=20,pos=0;
+area.innerHTML='<p>Hit the mole! Time: <span id="left">20</span></p><div class="tiles" id="moles"></div>';
+let el=document.getElementById("moles");
+for(let i=0;i<9;i++){let b=document.createElement("button");b.className="tile";b.onclick=()=>{if(i===pos){score++;say("Score: "+score)}};el.append(b)}
+function show(){pos=Math.floor(Math.random()*9);[...el.children].forEach((b,i)=>b.textContent=i===pos?"🐹":"·")}
+show();timer=setInterval(()=>{left--;document.getElementById("left").textContent=left;show();if(left<=0){stop();say("Time up! Final score: "+score)}},1000);
+}
+
+/* 9 Catch the Ball */
+function catchGame(){
+area.innerHTML='<p>Click the ball to catch it!</p><div id="catchBox" style="height:220px;background:#080d16;position:relative;width:100%;border-radius:10px"></div>';
+let box=document.getElementById("catchBox"),b=document.createElement("button");
+b.textContent="⚽";b.style.cssText="position:absolute;border:0;background:none;font-size:35px";
+box.append(b);
+function move(){b.style.left=Math.random()*80+"%";b.style.top=Math.random()*75+"%"}
+b.onclick=()=>{score++;say("Score: "+score);move()};move();
+}
+
+/* 10 Target Shooter */
+function targetGame(){
+area.innerHTML='<p>Hit the target as many times as you can!</p><div id="targetBox" style="height:220px;background:#080d16;position:relative;border-radius:10px"></div>';
+let box=document.getElementById("targetBox"),b=document.createElement("button");
+b.textContent="🎯";b.style.cssText="position:absolute;border:0;background:none;font-size:42px";
+box.append(b);
+function move(){b.style.left=Math.random()*80+"%";b.style.top=Math.random()*75+"%"}
+b.onclick=()=>{score++;say("Hits: "+score);move()};move();
+}
+
+/* 11 Pong */
+function pongGame(){
+area.innerHTML='<canvas id="pong" width="320" height="230"></canvas><p>Move mouse or finger to control paddle</p>';
+let c=document.getElementById("pong"),x=c.getContext("2d"),py=90,by=110,bx=160,dx=3,dy=2;
+c.onpointermove=e=>{let r=c.getBoundingClientRect();py=(e.clientY-r.top)*c.height/r.height-25};
+function frame(){
+x.fillStyle="#080d16";x.fillRect(0,0,320,230);
+x.fillStyle="#fff";x.fillRect(8,py,9,55);x.beginPath();x.arc(bx,by,7,0,7);x.fill();
+bx+=dx;by+=dy;if(by<7||by>223)dy=-dy;
+if(bx<20&&by>py&&by<py+55){dx=Math.abs(dx);score++;say("Score: "+score)}
+if(bx>313){stop();say("Computer wins! Score: "+score);return}
+if(bx<0){stop();say("Game over!");return}
+if(bx>320){bx=160;by=110}
+if(bx>310)dx=-Math.abs(dx);
+if(bx<7)dx=Math.abs(dx);
+}
+timer=setInterval(frame,20);
+}
+
+/* 12 Brick Breaker */
+function breakoutGame(){
+area.innerHTML='<canvas id="brick" width="320" height="250"></canvas><p>Move mouse or finger to move paddle</p>';
+let c=document.getElementById("brick"),x=c.getContext("2d"),px=130,bx=160,by=180,dx=2,dy=-3,paddle=65;
+let bricks=[];
+for(let r=0;r<3;r++)for(let col=0;col<6;col++)bricks.push({x:col*52+3,y:r*23+10,on:true});
+c.onpointermove=e=>{let r=c.getBoundingClientRect();px=(e.clientX-r.left)*c.width/r.width-paddle/2};
+function frame(){
+x.fillStyle="#080d16";x.fillRect(0,0,320,250);
+bricks.forEach(b=>{if(b.on){x.fillStyle="#a78bfa";x.fillRect(b.x,b.y,46,15)}});
+x.fillStyle="#fff";x.fillRect(px,225,paddle,9);x.beginPath();x.arc(bx,by,6,0,7);x.fill();
+bx+=dx;by+=dy;
+if(bx<6||bx>314)dx=-dx;if(by<6)dy=-dy;
+if(by>216&&bx>px&&bx<px+paddle)dy=-Math.abs(dy);
+bricks.forEach(b=>{if(b.on&&bx>b.x&&bx<b.x+46&&by>b.y&&by<b.y+15){b.on=false;dy=-dy;score++;say("Bricks: "+score)}});
+if(by>250){stop();say("Game over! Bricks: "+score)}
+if(bricks.every(b=>!b.on)){stop();say("You win! 🎉")}
+}
+timer=setInterval(frame,20);
 }
 </script>
 </body>
 </html>
+
