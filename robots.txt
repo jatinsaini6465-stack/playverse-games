@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://jatinsaini6465-stack.github.io/playverse-games/sitemap.xml
